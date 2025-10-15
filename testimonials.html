@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials - Digital Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the testimonials section */
+        .creative-testimonials {
+            background: radial-gradient(circle at top left, #1a1a1a 0%, #000000 100%);
+            padding: 5rem 1rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+            max-width: 1400px;
+            width: 100%;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .testimonials-header h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .testimonials-header p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimonials-columns {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .testimonial-column {
+            flex: 1;
+            max-width: 350px;
+            height: 480px;
+            overflow: hidden;
+            position: relative;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+        }
+
+        .testimonial-track {
+            display: flex;
+            flex-direction: column;
+            will-change: transform;
+            animation: scrollUp 25s linear infinite;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .testimonial-column:nth-child(2) .testimonial-track {
+            animation-delay: -12.5s;
+        }
+
+        .testimonial-column:nth-child(3) .testimonial-track {
+            animation-delay: -6s;
+        }
+
+        .testimonial-track:hover {
+            animation-play-state: paused;
+        }
+
+        .testimonial-card {
+            background: #111111;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            will-change: transform;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 25px rgba(0, 200, 255, 0.3);
+            border-color: rgba(0, 200, 255, 0.6);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #e2e8f0;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+        }
+
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .author-info p {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .testimonial-column {
+                max-width: calc(50% - 1rem);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-column {
+                max-width: 100%;
+            }
+            .testimonials-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">Portfolio</a>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="testimonials.html" class="nav-link active">Testimonials</a>
+                     <a href="contact.html" class="nav-link">Contact</a>
+                  
+                </div>
+            </div>
+            
+            <div class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Testimonials Section -->
+    <section class="page">
+       
+            <div class="creative-testimonials">
+                <div class="testimonials-header">
+                    <h2>What Our Clients Say</h2>
+                    <p>Real experiences from creators, designers, and digital experts who trusted us to elevate their brand.</p>
+                </div>
+
+                <div class="testimonials-columns">
+                    <!-- COLUMN 1 -->
+                    <div class="testimonial-column">
+                        <div class="testimonial-track">
+                            <!-- Original Set -->
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">The video editing service was flawless — transitions, color grading, and pacing were top-notch. My content now looks professional and polished.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div>
+                                    <div class="author-info"><h4>Anurag Singh </h4><p>CEO-Bodhitree</p></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Their design team nailed our rebrand — everything from logo design to UI layouts feels cohesive and professional.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div>
+                                    <div class="author-info"><h4>Jigyasa Jain</h4><p>Suchik-Startup</p></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Their attention to detail in every project is amazing. The edits I received were cinematic, clean, and creative.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div>
+                                    <div class="author-info"><h4>Preet Jain</h4><p>GenZ Innovaters</p></div>
+                                </div>
+                            </div>
+
+                            <!-- Duplicate Set -->
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">The video editing service was flawless — transitions, color grading, and pacing were top-notch. My content now looks professional and polished.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div>
+                                    <div class="author-info"><h4>Anurag Singh</h4><p>CEO-Bodhitree</p></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Their design team nailed our rebrand — everything from logo design to UI layouts feels cohesive and professional.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div>
+                                    <div class="author-info"><h4>Jigyasa Jain</h4><p>Suchik-Startup</p></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Their attention to detail in every project is amazing. The edits I received were cinematic, clean, and creative.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div>
+                                    <div class="author-info"><h4>Preet Jain</h4><p>GenZ Innovaters</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 2 -->
+                    <div class="testimonial-column">
+                        <div class="testimonial-track">
+                            <!-- Original + Duplicate -->
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">The website they built for our agency is sleek, fast, and responsive. It perfectly represents our brand online.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Dhananajay Malhotra</h4><p>Architect Designer</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Working with their design team was smooth — they delivered beautiful layouts and brand assets quickly.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Vikas Gupta</h4><p>NV Aesthetics</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">They built an amazing portfolio website for me. Clean design, quick loading, and fully SEO-optimized!</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Anurag Singh</h4><p>CEO-Bodhitree</p></div></div>
+                            </div>
+
+                            <!-- Duplicate -->
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">The website they built for our agency is sleek, fast, and responsive. It perfectly represents our brand online.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Dhananajay Malhotra</h4><p>Architect Designer</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Working with their design team was smooth — they delivered beautiful layouts and brand assets quickly.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Vikas Gupta</h4><p>NV Aesthetics</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">They built an amazing portfolio website for me. Clean design, quick loading, and fully SEO-optimized!</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Anurag Singh</h4><p>CEO-Bodhitree</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 3 -->
+                    <div class="testimonial-column">
+                        <div class="testimonial-track">
+                            <!-- Original + Duplicate -->
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Their content strategy helped our brand grow organically. Every post now performs better across platforms.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Harish Malhotra</h4><p>HC Malhotra Furnitures</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">They manage my social media like pros — my brand voice is consistent, and engagement has doubled.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Jigyasa Jain</h4><p>Suchik-Startup</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">From editing reels to crafting campaigns, their creativity and professionalism always stand out.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Saarth Studio</h4><p>Architect Designer</p></div></div>
+                            </div>
+
+                            <!-- Duplicate -->
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">Their content strategy helped our brand grow organically. Every post now performs better across platforms.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Harish Malhotra</h4><p>HC Malhotra Furnitures</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">They manage my social media like pros — my brand voice is consistent, and engagement has doubled.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Jigyasa Jain</h4><p>Suchik-Startup</p></div></div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">From editing reels to crafting campaigns, their creativity and professionalism always stand out.</p>
+                                <div class="testimonial-author"><div class="author-image"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar"></div><div class="author-info"><h4>Saarth Studio</h4><p>Architect Designer</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

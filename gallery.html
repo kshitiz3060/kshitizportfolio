@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Digital Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Gallery Specific Styles */
+        .gallery-section {
+            padding: 80px 0;
+        }
+
+        /* Instagram Story Viewer Styles */
+        .story-viewer-container {
+            width: 400px;
+            height: 600px;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background-color: #000;
+            border: 1px solid var(--border);
+        }
+
+        .story-viewer {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .story-slide.active {
+            opacity: 1;
+        }
+
+        .story-slide img,
+        .story-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .progress-container {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .progress-segment {
+            height: 3px;
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: white;
+            transition: width 0.1s linear;
+        }
+
+        .progress-segment.active .progress-bar {
+            animation: progress linear forwards;
+        }
+
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .nav-controls {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            z-index: 5;
+        }
+
+        .nav-zone {
+            flex: 1;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-zone:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            z-index: 10;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid white;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .username {
+            font-weight: 600;
+            font-size: 15px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .timestamp {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .controls {
+            position: absolute;
+            top: 20px;
+            right: 15px;
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .control-btn:hover {
+            opacity: 1;
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            width: 100%;
+            padding: 0 20px;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        .nav-arrows {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            transform: translateY(-50%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .nav-arrow {
+            width: 30px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            pointer-events: auto;
+            opacity: 0.8;
+            transition: all 0.2s;
+        }
+
+        .nav-arrow:hover {
+            opacity: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-arrow.hidden {
+            display: none;
+        }
+
+        .nav-arrow svg {
+            width: 16px;
+            height: 16px;
+            fill: #333;
+        }
+
+        /* Text Box Styles */
+        .text-box-container {
+            flex: 1;
+            max-width: 700px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .text-box-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .text-box-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .text-box-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .text-box-user-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .text-box-user-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .text-box-content {
+            flex: 1;
+        }
+
+        .story-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .story-details {
+            margin-top: 80px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .story-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .story-details p {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .story-details .detail-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Infinite Logo Slider Styles - FIXED */
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            animation: slide 30s linear infinite;
+            width: max-content;
+        }
+
+        .slider:hover .slider-track {
+            animation-play-state: paused;
+        }
+
+        .slider-item {
+            flex: 0 0 auto;
+            width: 180px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .slider-item:hover {
+            transform: translateX(5px) scale(1.05);
+        }
+
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+        }
+
+        .slider-item:hover .logo-img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .slider-text {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Symmetric Image Gallery Styles */
+        .symmetric-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-auto-rows: minmax(200px, auto);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Aspect ratio classes */
+        .ratio-9-16 {
+            aspect-ratio: 9 / 16;
+            grid-row: span 2;
+        }
+
+        .ratio-16-9 {
+            aspect-ratio: 16 / 9;
+            grid-column: span 2;
+        }
+
+        .ratio-4-4 {
+            aspect-ratio: 4 / 4;
+        }
+
+        .ratio-3-2 {
+            aspect-ratio: 3 / 2;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+
+        /* Horizontal hover effect */
+        .gallery-item:hover {
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .item-info {
+            transform: translateY(0);
+        }
+
+        .item-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            background-color: var(--bg-primary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+            border: 1px solid var(--border);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-media {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+
+        .modal-info {
+            padding: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            font-size: 1.5rem;
+        }
+
+        .close-btn:hover {
+            background-color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        /* Website Preview Styles */
+        .browser {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+
+        .top-bar {
+            background: var(--bg-tertiary);
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .browser-controls {
+            display: flex;
+            gap: 6px;
+            margin-right: 10px;
+        }
+
+        .browser-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #bbb;
+        }
+
+        .address {
+            flex: 1;
+            background: var(--bg-primary);
+            padding: 6px 10px;
+            border-radius: 3px;
+            font-size: 13px;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .preview {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: var(--bg-secondary);
+        }
+
+        .iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none;
+        }
+
+        .placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .browser-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 2fr));
+            gap: 10px;
+            padding: 15px;
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--border);
+        }
+
+        .link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: var(--bg-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        .link:hover, .link.active {
+            background: var(--card-bg);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .name {
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: var(--text-primary);
+        }
+
+        .url {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Gallery Layout */
+        .gallery-component {
+            margin-bottom: 80px;
+        }
+
+        .component-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .component-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .story-container {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .symmetric-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+            
+            .slider-item {
+                width: 160px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .story-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .story-viewer-container {
+                width: 100%;
+                max-width: 400px;
+                height: 600px;
+            }
+            
+            .text-box-container {
+                max-width: 100%;
+            }
+            
+            .symmetric-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .ratio-16-9 {
+                grid-column: span 1;
+            }
+            
+            .links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .slider-item {
+                width: 140px;
+            }
+            
+            .logo-img {
+                width: 60px;
+                height: 60px;
+            }
+
+            /* Reduce horizontal movement on mobile for better UX */
+            .gallery-item:hover {
+                transform: translateX(5px) scale(1.02);
+            }
+
+            .slider-item:hover {
+                transform: translateX(3px) scale(1.03);
+            }
+
+            .link:hover {
+                transform: translateX(3px);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .symmetric-gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .ratio-9-16, .ratio-16-9, .ratio-4-4, .ratio-3-2 {
+                aspect-ratio: 16 / 9;
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+            }
+            
+            .modal-info {
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .links {
+                grid-template-columns: 1fr;
+            }
+            
+            .slider-item {
+                width: 120px;
+                padding: 15px;
+            }
+            
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            /* Minimal horizontal movement on very small screens */
+            .gallery-item:hover {
+                transform: translateX(3px) scale(1.01);
+            }
+
+            .slider-item:hover {
+                transform: translateX(2px) scale(1.02);
+            }
+
+            .link:hover {
+                transform: translateX(2px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">Portfolio</a>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="gallery.html" class="nav-link active">Gallery</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="testimonials.html" class="nav-link">Testimonials</a>
+                     <a href="contact.html" class="nav-link">Contact</a>
+                    
+                </div>
+            </div>
+            
+            <div class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gallery Page -->
+    <section class="page">
+        <div class="container">
+            <!-- Instagram Story Viewer -->
+            <div class="gallery-component">
+                <h2 class="component-title gradient-text">Video's</h2>
+                <p class="component-subtitle">Interactive Video experience</p>
+                
+                <div class="story-container">
+                    <div class="story-viewer-container">
+                        <div class="story-viewer" id="storyViewer">
+                            <!-- Story slides will be dynamically inserted here -->
+                        </div>
+                        
+                        <div class="progress-container" id="progressContainer">
+                            <!-- Progress bars will be dynamically inserted here -->
+                        </div>
+                        
+                        <div class="user-info">
+                            <div class="avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23667eea'/%3E%3Ccircle cx='18' cy='14' r='5' fill='white'/%3E%3Cpath d='M18,23 C12,23 7,26 7,30 L29,30 C29,26 24,23 18,23 Z' fill='white'/%3E%3C/svg%3E" alt="User Avatar">
+                            </div>
+                            <div>
+                                <div class="username">Kshitiz</div>
+                                <div class="timestamp">3 hours ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="controls">
+                            <button class="control-btn" id="pauseBtn">⏸️</button>
+                            <button class="control-btn" id="closeBtn">✕</button>
+                        </div>
+                        
+                        <div class="caption" id="caption">
+                            <!-- Caption will be dynamically inserted here -->
+                        </div>
+                        
+                        <div class="nav-controls">
+                            <div class="nav-zone" id="prevZone"></div>
+                            <div class="nav-zone" id="nextZone"></div>
+                        </div>
+                        
+                        <div class="nav-arrows">
+                            <div class="nav-arrow" id="prevArrow">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+                                </svg>
+                            </div>
+                            <div class="nav-arrow" id="nextArrow">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Text Box Container -->
+                    <div class="text-box-container" id="textBox">
+                        <div class="text-box-header">
+                            <div class="text-box-avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ccircle cx='20' cy='16' r='5' fill='white'/%3E%3Cpath d='M20,25 C14,25 9,28 9,32 L31,32 C31,28 26,25 20,25 Z' fill='white'/%3E%3C/svg%3E" alt="User Avatar">
+                            </div>
+                            <div class="text-box-user-info">
+                                <h3>Kshitiz</h3>
+                                <p>3 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-box-content">
+                            <div class="story-text" id="storyText">
+                                <!-- Story text will be dynamically inserted here -->
+                            </div>
+                            
+                            <div class="story-details">
+                                <h4>Story Details</h4>
+                                <p><span class="detail-label">Type:</span> <span id="storyType">Image</span></p>
+                                <p><span class="detail-label">Duration:</span> <span id="storyDuration">15 seconds</span></p>
+                                <p><span class="detail-label">Current:</span> <span id="storyPosition">1 of 5</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infinite Logo Slider - FIXED -->
+            <div class="gallery-component">
+                <h2 class="component-title gradient-text">Tools & Technologies</h2>
+        
+                
+                <div class="slider-container">
+                    <div class="slider">
+                        <div class="slider-track">
+                            <!-- First set of logos -->
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Canva Logo" class="logo-img">
+                                <span class="slider-text">Canva</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma Logo" class="logo-img">
+                                <span class="slider-text">Figma</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg" alt="After Effects Logo" class="logo-img">
+                                <span class="slider-text">After Effects</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" alt="Photoshop Logo" class="logo-img">
+                                <span class="slider-text">Photoshop</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" alt="Illustrator Logo" class="logo-img">
+                                <span class="slider-text">Illustrator</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-plain.svg" alt="Premiere Pro Logo" class="logo-img">
+                                <span class="slider-text">Premiere Pro</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code Logo" class="logo-img">
+                                <span class="slider-text">VS Code</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML Logo" class="logo-img">
+                                <span class="slider-text">HTML</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS Logo" class="logo-img">
+                                <span class="slider-text">CSS</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Logo" class="logo-img">
+                                <span class="slider-text">JavaScript</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Logo" class="logo-img">
+                                <span class="slider-text">Python</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Logo" class="logo-img">
+                                <span class="slider-text">React</span>
+                            </div>
+                            
+                            <!-- Duplicate set for seamless looping -->
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Canva Logo" class="logo-img">
+                                <span class="slider-text">Canva</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma Logo" class="logo-img">
+                                <span class="slider-text">Figma</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg" alt="After Effects Logo" class="logo-img">
+                                <span class="slider-text">After Effects</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" alt="Photoshop Logo" class="logo-img">
+                                <span class="slider-text">Photoshop</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" alt="Illustrator Logo" class="logo-img">
+                                <span class="slider-text">Illustrator</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-plain.svg" alt="Premiere Pro Logo" class="logo-img">
+                                <span class="slider-text">Premiere Pro</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code Logo" class="logo-img">
+                                <span class="slider-text">VS Code</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML Logo" class="logo-img">
+                                <span class="slider-text">HTML</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS Logo" class="logo-img">
+                                <span class="slider-text">CSS</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Logo" class="logo-img">
+                                <span class="slider-text">JavaScript</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Logo" class="logo-img">
+                                <span class="slider-text">Python</span>
+                            </div>
+                            <div class="slider-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Logo" class="logo-img">
+                                <span class="slider-text">React</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Symmetric Image Gallery -->
+            <div class="gallery-component">
+                <h2 class="component-title gradient-text">Image Gallery</h2>
+                <p class="component-subtitle">Click on images to view details</p>
+                
+                <div class="symmetric-gallery" id="symmetricGallery">
+                    <!-- Gallery items will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Modal for Image Gallery -->
+            <div class="modal" id="modal">
+                <button class="close-btn" id="closeModal">&times;</button>
+                <div class="modal-content">
+                    <img class="modal-media" id="modalImage" src="" alt="Modal Image">
+                    <div class="modal-info">
+                        <h2 class="modal-title" id="modalTitle"></h2>
+                        <p class="modal-description" id="modalDescription"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website Preview -->
+            <div class="gallery-component">
+                <h2 class="component-title gradient-text">Website Preview</h2>
+                <p class="component-subtitle">Click on any website to preview it</p>
+                
+                <div class="browser">
+                    <div class="top-bar">
+                        <div class="browser-controls">
+                            <div class="browser-btn" style="background: #ff5f57;"></div>
+                            <div class="browser-btn" style="background: #ffbd2e;"></div>
+                            <div class="browser-btn" style="background: #28ca42;"></div>
+                        </div>
+                        <div class="address" id="addressBar">https://example.com</div>
+                    </div>
+                    
+                    <div class="preview">
+                        <iframe class="iframe" id="previewFrame" src="" title="Website Preview"></iframe>
+                        <div class="placeholder" id="placeholder">
+                            <div class="browser-icon">🌐</div>
+                            <h3>Website Preview</h3>
+                            <p>Select a website from the list below to preview it</p>
+                        </div>
+                    </div>
+                    
+                    <div class="links" id="websiteLinks">
+                        <!-- Website links will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Gallery Specific JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    // Instagram Story Viewer Functionality
+    const stories = [
+        {
+            type: 'video',
+            src: 'assets/video1.mp4',
+            caption: 'House of Armuse',
+            text: 'Step inside the stunning House of Armuse store, beautifully designed by Eclectic Design. This video showcases their signature blend of tradition and modern aesthetics, bringing luxury retail to life with rich textures, thoughtful details, and immersive spatial design. A must-see for design lovers!.',
+            duration: 15
+        },
+        {
+            type: 'video',
+            src: 'assets/video2.mp4',
+            caption: 'Dhananjay Malhotra',
+            text: 'In this video, I explore the remarkable architectural vision of Dhananjay Malhotra, a name known for blending innovative design with cultural elements. From his iconic projects to his unique approach to sustainable architecture, this video highlights some of his most influential work. Join me as I dive into the world of Dhananjay Malhotra’s design philosophy.',
+            duration: 12
+        },
+        {
+            type: 'video',
+            src: 'assets/video3.mp4',
+            caption: 'Media Marvel',
+            text: 'Media Marvel takes you through their powerful WhatsApp CRM tool, designed to streamline communication and enhance customer engagement. Learn how this innovative solution helps businesses manage customer interactions, track inquiries, and improve overall efficiency—all through WhatsApp. Watch to discover how you can elevate your customer service experience with Media Marvel’s CRM tool..',
+            duration: 18
+        },
+        {
+            type: 'video',
+            src: 'assets/video4.mp4',
+            caption: 'Dhananjay Malhotra',
+            text: 'Get an exclusive sneak peek of Dhananjay Malhotra latest architectural design! In this video, we take a closer look at his innovative approach to modern architecture, blending creativity with functionality. Discover the details of this exciting new project and the vision behind his work. Stay tuned for more updates on his groundbreaking designs.',
+            duration: 12
+        },
+       
+    ];
+
+    // DOM elements
+    const storyViewer = document.getElementById('storyViewer');
+    const progressContainer = document.getElementById('progressContainer');
+    const caption = document.getElementById('caption');
+    const storyText = document.getElementById('storyText');
+    const storyType = document.getElementById('storyType');
+    const storyDuration = document.getElementById('storyDuration');
+    const storyPosition = document.getElementById('storyPosition');
+    const prevZone = document.getElementById('prevZone');
+    const nextZone = document.getElementById('nextZone');
+    const prevArrow = document.getElementById('prevArrow');
+    const nextArrow = document.getElementById('nextArrow');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // State variables
+    let currentStoryIndex = 0;
+    let progressInterval;
+    let isPaused = false;
+    let progressBars = [];
+    let currentVideo = null;
+
+    // Initialize the story viewer
+    function initStoryViewer() {
+        // Clear existing content
+        storyViewer.innerHTML = '';
+        progressContainer.innerHTML = '';
+        progressBars = [];
+
+        // Create progress bars
+        stories.forEach((story, index) => {
+            const progressSegment = document.createElement('div');
+            progressSegment.className = 'progress-segment';
+            if (index === 0) progressSegment.classList.add('active');
+
+            const progressBar = document.createElement('div');
+            progressBar.className = 'progress-bar';
+            progressBar.style.animationDuration = `${story.duration}s`;
+
+            progressSegment.appendChild(progressBar);
+            progressContainer.appendChild(progressSegment);
+            progressBars.push(progressBar);
+        });
+
+        // Create story slides
+        stories.forEach((story, index) => {
+            const slide = document.createElement('div');
+            slide.className = 'story-slide';
+            if (index === 0) slide.classList.add('active');
+
+            if (story.type === 'image') {
+                const img = document.createElement('img');
+                img.src = story.src;
+                img.alt = `Story ${index + 1}`;
+                slide.appendChild(img);
+            } else if (story.type === 'video') {
+                const video = document.createElement('video');
+                video.src = story.src;
+                video.alt = `Story ${index + 1}`;
+                video.muted = true;
+                video.autoplay = false;
+                video.loop = false;
+                video.playsInline = true;
+                video.controls = false;
+                video.style.width = '100%';
+                video.style.height = '100%';
+                video.style.objectFit = 'cover';
+                
+                // Add event listeners for video
+                video.addEventListener('loadeddata', function() {
+                    console.log(`Video ${index + 1} loaded successfully: ${story.src}`);
+                });
+                
+                video.addEventListener('error', function(e) {
+                    console.error(`Error loading video ${index + 1}:`, e);
+                    // Fallback to placeholder if video fails to load
+                    const fallback = document.createElement('div');
+                    fallback.style.cssText = `
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        color: white;
+                        font-size: 18px;
+                        text-align: center;
+                        padding: 20px;
+                    `;
+                    fallback.innerHTML = `
+                        <div>
+                            <h3>Video Preview</h3>
+                            <p>Video: ${story.src}</p>
+                            <p>If video doesn't load, please check the file path</p>
+                        </div>
+                    `;
+                    slide.appendChild(fallback);
+                });
+                
+                slide.appendChild(video);
+            } else if (story.type === 'text') {
+                const textContent = document.createElement('div');
+                textContent.className = 'text-content';
+                textContent.innerHTML = `<h2>${story.content}</h2>`;
+                textContent.style.cssText = `
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    font-size: 24px;
+                    text-align: center;
+                    padding: 20px;
+                `;
+                slide.appendChild(textContent);
+            }
+
+            storyViewer.appendChild(slide);
+        });
+
+        // Update caption and text
+        updateStoryInfo();
+
+        // Start the first story
+        startProgress();
+        
+        // Initialize video for first story if it's a video
+        if (stories[0].type === 'video') {
+            const firstVideo = storyViewer.querySelector('.story-slide.active video');
+            if (firstVideo) {
+                currentVideo = firstVideo;
+                // Try to play the video
+                const playPromise = currentVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(e => {
+                        console.log('Autoplay prevented, waiting for user interaction:', e);
+                    });
+                }
+            }
+        }
+    }
+
+    // Update story information
+    function updateStoryInfo() {
+        const currentStory = stories[currentStoryIndex];
+        caption.textContent = currentStory.caption;
+        storyText.textContent = currentStory.text;
+        storyType.textContent = currentStory.type === 'image' ? 'Image' : 
+                               currentStory.type === 'video' ? 'Video' : 'Text';
+        storyDuration.textContent = `${currentStory.duration} seconds`;
+        storyPosition.textContent = `${currentStoryIndex + 1} of ${stories.length}`;
+
+        // Update arrow visibility
+        prevArrow.classList.toggle('hidden', currentStoryIndex === 0);
+        nextArrow.classList.toggle('hidden', currentStoryIndex === stories.length - 1);
+    }
+
+    // Start progress animation
+    function startProgress() {
+        if (progressInterval) clearInterval(progressInterval);
+
+        const currentStory = stories[currentStoryIndex];
+        const progressBar = progressBars[currentStoryIndex];
+
+        // Reset progress bar
+        progressBar.style.animation = 'none';
+        progressBar.offsetHeight; // Trigger reflow
+        progressBar.style.animation = `progress ${currentStory.duration}s linear forwards`;
+
+        // Handle video playback
+        if (currentStory.type === 'video') {
+            const currentSlide = storyViewer.querySelector('.story-slide.active');
+            const video = currentSlide.querySelector('video');
+            if (video) {
+                currentVideo = video;
+                video.currentTime = 0;
+                // Try to play the video
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(e => {
+                        console.log('Video play prevented:', e);
+                    });
+                }
+            }
+        }
+
+        // Set timeout to move to next story
+        progressInterval = setTimeout(() => {
+            if (!isPaused && currentStoryIndex < stories.length - 1) {
+                nextStory();
+            }
+        }, currentStory.duration * 1000);
+    }
+
+    // Move to next story
+    function nextStory() {
+        if (currentStoryIndex < stories.length - 1) {
+            // Pause current video if playing
+            if (currentVideo) {
+                currentVideo.pause();
+                currentVideo.currentTime = 0;
+                currentVideo = null;
+            }
+
+            // Update progress bars
+            progressBars[currentStoryIndex].style.animation = 'none';
+            progressBars[currentStoryIndex].parentElement.classList.remove('active');
+
+            currentStoryIndex++;
+            
+            progressBars[currentStoryIndex].parentElement.classList.add('active');
+            
+            // Update slides
+            document.querySelectorAll('.story-slide').forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentStoryIndex);
+            });
+
+            updateStoryInfo();
+            startProgress();
+        }
+    }
+
+    // Move to previous story
+    function prevStory() {
+        if (currentStoryIndex > 0) {
+            // Pause current video if playing
+            if (currentVideo) {
+                currentVideo.pause();
+                currentVideo.currentTime = 0;
+                currentVideo = null;
+            }
+
+            // Update progress bars
+            progressBars[currentStoryIndex].style.animation = 'none';
+            progressBars[currentStoryIndex].parentElement.classList.remove('active');
+
+            currentStoryIndex--;
+            
+            progressBars[currentStoryIndex].parentElement.classList.add('active');
+            
+            // Update slides
+            document.querySelectorAll('.story-slide').forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentStoryIndex);
+            });
+
+            updateStoryInfo();
+            startProgress();
+        }
+    }
+
+    // Toggle pause/play
+    function togglePause() {
+        isPaused = !isPaused;
+        const currentProgressBar = progressBars[currentStoryIndex];
+        
+        if (isPaused) {
+            // Pause animation and video
+            const computedStyle = getComputedStyle(currentProgressBar);
+            const width = computedStyle.getPropertyValue('width');
+            currentProgressBar.style.animation = 'none';
+            currentProgressBar.style.width = width;
+            
+            // Pause video if current story is video
+            if (currentVideo) {
+                currentVideo.pause();
+            }
+            
+            pauseBtn.textContent = '▶️';
+        } else {
+            // Resume animation and video
+            const remainingTime = calculateRemainingTime();
+            currentProgressBar.style.animation = `progress ${remainingTime / 1000}s linear forwards`;
+            
+            // Resume video if current story is video
+            if (currentVideo) {
+                const playPromise = currentVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(e => {
+                        console.log('Video play prevented:', e);
+                    });
+                }
+            }
+            
+            pauseBtn.textContent = '⏸️';
+            
+            // Set timeout to move to next story
+            progressInterval = setTimeout(() => {
+                if (currentStoryIndex < stories.length - 1) {
+                    nextStory();
+                }
+            }, remainingTime);
+        }
+    }
+
+    // Calculate remaining time for current story
+    function calculateRemainingTime() {
+        const currentStory = stories[currentStoryIndex];
+        const progressBar = progressBars[currentStoryIndex];
+        const computedStyle = getComputedStyle(progressBar);
+        const width = parseFloat(computedStyle.getPropertyValue('width'));
+        const parentWidth = parseFloat(getComputedStyle(progressBar.parentElement).getPropertyValue('width'));
+        const progressPercentage = width / parentWidth;
+        
+        return currentStory.duration * 1000 * (1 - progressPercentage);
+    }
+
+    // Event listeners
+    nextZone.addEventListener('click', nextStory);
+    prevZone.addEventListener('click', prevStory);
+    nextArrow.addEventListener('click', nextStory);
+    prevArrow.addEventListener('click', prevStory);
+    pauseBtn.addEventListener('click', togglePause);
+    closeBtn.addEventListener('click', function() {
+        // Pause video when closing
+        if (currentVideo) {
+            currentVideo.pause();
+            currentVideo.currentTime = 0;
+        }
+        alert('Close button clicked. In a real app, this would close the story viewer.');
+    });
+
+    // Initialize the story viewer
+    initStoryViewer();
+
+    // Symmetric Image Gallery Functionality
+    const symmetricGallery = document.getElementById('symmetricGallery');
+    const modal = document.getElementById('modal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const closeModal = document.getElementById('closeModal');
+
+    // Gallery items data - Replace these with your actual image paths
+    const galleryItems = [
+        {
+            src: 'assets/image1.jpg', // Replace with your image path
+            title: 'DMA Content Calender Page',
+            description: '',
+            ratio: '16-9'
+        },
+        {
+            src: 'assets/image2.jpg', // Replace with your image path
+            title: 'NV Aesthetic Clinic',
+            description: '',
+            ratio: '3-4'
+        },
+        {
+            src: 'assets/image3.jpg', // Replace with your image path
+            title: 'Bodhitree School Of Music',
+            description: '',
+            ratio: '3-4'
+        },
+        {
+            src: 'assets/image4.jpg', // Replace with your image path
+            title: 'DM Architects',
+            description: '',
+            ratio: '3-4'
+        },
+        {
+            src: 'assets/image5.jpg', // Replace with your image path
+            title: 'Brochure',
+            description: '',
+            ratio: '16-9'
+        },
+         {
+            src: 'assets/image6.jpg', // Replace with your image path
+            title: 'Eclectic Design Post',
+            description: '',
+            ratio: '3-4'
+        },
+    ];
+
+    // Initialize gallery
+    function initSymmetricGallery() {
+        symmetricGallery.innerHTML = '';
+        
+        galleryItems.forEach((item, index) => {
+            const galleryItem = document.createElement('div');
+            galleryItem.className = `gallery-item ratio-${item.ratio}`;
+            galleryItem.setAttribute('data-index', index);
+            
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.title;
+            img.loading = 'lazy';
+            
+            // Add error handling for images
+            img.addEventListener('error', function() {
+                console.error(`Error loading image: ${item.src}`);
+                // Fallback to a placeholder or Unsplash image
+                this.src = 'https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80';
+            });
+            
+            const itemInfo = document.createElement('div');
+            itemInfo.className = 'item-info';
+            
+            const title = document.createElement('div');
+            title.className = 'item-title';
+            title.textContent = item.title;
+            
+            const description = document.createElement('div');
+            description.className = 'item-description';
+            description.textContent = item.description;
+            
+            const ratioIndicator = document.createElement('div');
+            ratioIndicator.className = 'ratio-indicator';
+            ratioIndicator.textContent = item.ratio.replace('-', ':');
+            ratioIndicator.style.cssText = `
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                background-color: rgba(0, 0, 0, 0.7);
+                color: white;
+                padding: 4px 8px;
+                border-radius: 4px;
+                font-size: 0.7rem;
+                font-weight: bold;
+            `;
+            
+            itemInfo.appendChild(title);
+            itemInfo.appendChild(description);
+            
+            galleryItem.appendChild(img);
+            galleryItem.appendChild(itemInfo);
+            galleryItem.appendChild(ratioIndicator);
+            
+            galleryItem.addEventListener('click', () => openModal(index));
+            
+            symmetricGallery.appendChild(galleryItem);
+        });
+    }
+
+    // Open modal with selected image
+    function openModal(index) {
+        const item = galleryItems[index];
+        
+        modalImage.src = item.src;
+        modalImage.alt = item.title;
+        modalTitle.textContent = item.title;
+        modalDescription.textContent = item.description;
+        
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close modal
+    function closeModalHandler() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Event listeners for modal
+    closeModal.addEventListener('click', closeModalHandler);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModalHandler();
+        }
+    });
+
+    // Initialize gallery
+    initSymmetricGallery();
+
+    // Website Preview Functionality
+    const addressBar = document.getElementById('addressBar');
+    const previewFrame = document.getElementById('previewFrame');
+    const placeholder = document.getElementById('placeholder');
+    const websiteLinks = document.getElementById('websiteLinks');
+
+    // Website data
+    const websites = [
+        {
+            name: 'DMA',
+            url: 'https://dmarch.in/',
+            icon: ''
+        },
+        {
+            name: 'Bodhitree',
+            url: 'https://www.bodhitreeschoolofmusic.com/',
+            icon: ''
+        },
+        
+    ];
+
+    // Initialize website preview
+    function initWebsitePreview() {
+        websiteLinks.innerHTML = '';
+        
+        websites.forEach((site, index) => {
+            const link = document.createElement('div');
+            link.className = 'link';
+            link.setAttribute('data-url', site.url);
+            
+            const icon = document.createElement('div');
+            icon.className = 'icon';
+            icon.textContent = site.icon;
+            
+            const name = document.createElement('div');
+            name.className = 'name';
+            name.textContent = site.name;
+            
+            const url = document.createElement('div');
+            url.className = 'url';
+            url.textContent = site.url;
+            
+            link.appendChild(icon);
+            link.appendChild(name);
+            link.appendChild(url);
+            
+            link.addEventListener('click', () => loadWebsite(site.url, site.name, link));
+            
+            websiteLinks.appendChild(link);
+        });
+    }
+
+    // Load website in iframe
+    function loadWebsite(url, name, linkElement) {
+        // Update address bar
+        addressBar.textContent = url;
+        
+        // Show iframe, hide placeholder
+        previewFrame.style.display = 'block';
+        placeholder.style.display = 'none';
+        
+        // Set iframe source
+        previewFrame.src = url;
+        
+        // Update active link
+        document.querySelectorAll('.link').forEach(link => {
+            link.classList.remove('active');
+        });
+        linkElement.classList.add('active');
+    }
+
+    // Initialize website preview
+    initWebsitePreview();
+});
+    </script>
+</body>
+</html>
